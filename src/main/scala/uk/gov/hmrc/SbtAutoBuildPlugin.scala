@@ -17,8 +17,8 @@
 package uk.gov.hmrc
 
 import java.time.LocalDate
-import de.heikoseeberger.sbtheader.{AutomateHeaderPlugin, CommentCreator, CommentStyle, FileType, HeaderPlugin}
-import de.heikoseeberger.sbtheader.HeaderPlugin.autoImport.{HeaderLicense, headerLicense, headerMappings, headerSources}
+import sbtheader.{AutomateHeaderPlugin, CommentCreator, CommentStyle, FileType, HeaderPlugin}
+import sbtheader.HeaderPlugin.autoImport.{HeaderLicense, headerLicense, headerMappings, headerSources}
 import sbt.Keys.*
 import sbt.*
 

@@ -29,6 +29,27 @@ The library has supported sbt 1.x since version `2.0.0` and has dropped support 
 
 ## Upgrading to the latest release
 
+### Version 4.0.0
+
+Breaking change: the underlying `sbt-header` plugin has moved to a new organisation and package.
+
+`sbt-auto-build` now uses `"com.github.sbt" % "sbt-header" % "5.11.0"` (via `sbt-settings` 5.0.0) instead of `"de.heikoseeberger" % "sbt-header" % "5.10.0"`.
+The package has changed from `de.heikoseeberger.sbtheader` to `sbtheader`.
+
+If your build imports from `de.heikoseeberger.sbtheader`, update the imports:
+
+```scala
+// before
+import de.heikoseeberger.sbtheader.HeaderPlugin.autoImport.{HeaderLicense, headerLicense}
+
+// after
+import sbtheader.HeaderPlugin.autoImport.{HeaderLicense, headerLicense}
+```
+
+If your `project/plugins.sbt` declares `addSbtPlugin("de.heikoseeberger" % "sbt-header" % ...)` directly, remove it or switch it to `com.github.sbt`.
+Having both on the classpath fails with `reference to ... is ambiguous; it is imported twice in the same scope`.
+
+
 ### Version 3.0.0
 
 Since 3.0.0, this plugin is auto-enabled. You can remove ```.enablePlugins(SbtAutoBuildPlugin)``` from your build.sbt.
