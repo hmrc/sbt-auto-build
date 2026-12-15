@@ -1,6 +1,6 @@
 import java.time.LocalDate
 
-import de.heikoseeberger.sbtheader.{CommentCreator, CommentStyle}
+import sbtheader.{CommentCreator, CommentStyle}
 import uk.gov.hmrc.{SbtBuildInfo, DefaultBuildSettings}
 
 lazy val project = Project("sbt-auto-build", file("."))
@@ -13,13 +13,13 @@ lazy val project = Project("sbt-auto-build", file("."))
   )
   .settings(
     sbtPlugin        := true,
-    majorVersion     := 3,
+    majorVersion     := 4,
     isPublicArtefact := true,
     scalaVersion     := "2.12.21",
-    addSbtPlugin("de.heikoseeberger" % "sbt-header"         % "5.10.0"),
+    addSbtPlugin("com.github.sbt"    % "sbt-header"         % "5.11.0"),
     addSbtPlugin("uk.gov.hmrc"       % "sbt-setting-keys"   % "1.0.0"),
-    addSbtPlugin("uk.gov.hmrc"       % "sbt-settings"       % "4.26.0"),
-    addSbtPlugin("uk.gov.hmrc"       % "sbt-git-versioning" % "2.7.0"),
+    addSbtPlugin("uk.gov.hmrc"       % "sbt-settings"       % "5.0.0"),
+    addSbtPlugin("uk.gov.hmrc"       % "sbt-git-versioning" % "2.8.0"),
     libraryDependencies ++= Seq(
       "org.yaml"              %  "snakeyaml"            % "2.7",
       "org.eclipse.jgit"      %  "org.eclipse.jgit"     % "6.10.1.202505221210-r", // 7.x requires all clients to be on Java 21
